@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTech AI | المهندس مصطفى كامل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-light: #4caf50;
+            --accent-color: #81c784;
+            --bg-dark: #0a140d;
+            --glass-bg: rgba(18, 38, 22, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-header: rgba(10, 24, 13, 0.85);
+            --text-main: #f1f8e9;
+            --text-muted: #a5d6a7;
+            --user-msg-bg: linear-gradient(135deg, #2e7d32, #1b5e20);
+            --ai-msg-bg: rgba(255, 255, 255, 0.08);
+            --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+            --font-family: 'Cairo', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-family); }
+        body, html { width: 100%; height: 100%; overflow: hidden; background-color: var(--bg-dark); color: var(--text-main); }
+        .hidden { display: none !important; }
+
+        /* الصفحة الرئيسية */
+        .landing-page {
+            position: relative; width: 100%; height: 100vh;
+            background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(10, 26, 14, 0.5) 0%, rgba(5, 12, 7, 0.85) 100%); backdrop-filter: blur(4px); z-index: 1; }
+        .landing-content { position: relative; z-index: 2; padding: 20px; width: 100%; max-width: 600px; text-align: center; }
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 40px 30px; box-shadow: var(--shadow-main); animation: fadeInUp 0.8s ease; display: flex; flex-direction: column; align-items: center; }
+        .logo-badge { font-size: 3.5rem; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+        .brand-title { font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, #a5d6a7, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px; }
+        .brand-subtitle { font-size: 1.4rem; color: var(--accent-color); font-weight: 700; margin-bottom: 20px; }
+        .brand-description { font-size: 1.1rem; color: #e0e0e0; line-height: 1.7; margin-bottom: 30px; }
+        .start-btn { background: linear-gradient(135deg, #4caf50, #2e7d32); color: #ffffff; border: none; padding: 16px 42px; font-size: 1.2rem; font-weight: 700; border-radius: 50px; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4); transition: all 0.3s ease; }
+        .start-btn:hover { transform: translateY(-3px) scale(1.03); background: linear-gradient(135deg, #66bb6a, #388e3c); }
+        .btn-icon { width: 22px; height: 22px; transform: rotate(180deg); }
+        
+        .api-key-input { margin-top: 25px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border); color: #ffffff; padding: 12px 18px; border-radius: 14px; font-size: 0.95rem; width: 100%; max-width: 340px; outline: none; text-align: center; transition: all 0.3s ease; }
+        .api-key-input:focus { border-color: var(--primary-light); background: rgba(255, 255, 255, 0.15); box-shadow: 0 0 12px rgba(76, 175, 80, 0.3); }
+
+        /* صفحة المحادثة */
+        .chat-page { width: 100%; height: 100vh; display: flex; flex-direction: column; background: radial-gradient(circle at top right, #112616, #071009); }
+        .chat-header { height: 75px; background: var(--glass-header); backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; z-index: 10; }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        .back-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border); color: var(--text-main); width: 42px; height: 42px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: all 0.3s ease; }
+        .back-btn:hover { background: rgba(255, 255, 255, 0.18); }
+        .back-btn svg { width: 22px; height: 22px; transform: rotate(180deg); }
+        .bot-info { display: flex; align-items: center; gap: 12px; }
+        .bot-avatar { width: 48px; height: 48px; background: linear-gradient(135deg, #2e7d32, #81c784); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.6rem; }
+        .bot-details h3 { font-size: 1.1rem; font-weight: 700; }
+        .status-online { font-size: 0.85rem; color: var(--accent-color); display: flex; align-items: center; gap: 6px; }
+        .status-dot { width: 8px; height: 8px; background-color: #4caf50; border-radius: 50%; box-shadow: 0 0 8px #4caf50; }
+
+        /* منطقة الرسائل */
+        .chat-messages { flex: 1; padding: 25px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; }
+        .message { max-width: 80%; display: flex; flex-direction: column; animation: fadeIn 0.4s ease-out forwards; }
+        .user-message { align-self: flex-start; }
+        .ai-message { align-self: flex-end; }
+        .message-content { padding: 14px 18px; border-radius: 20px; font-size: 1rem; line-height: 1.6; word-break: break-word; white-space: pre-wrap; }
+        .user-message .message-content { background: var(--user-msg-bg); color: #ffffff; border-top-right-radius: 4px; }
+        .ai-message .message-content { background: var(--ai-msg-bg); border: 1px solid var(--glass-border); color: var(--text-main); border-top-left-radius: 4px; backdrop-filter: blur(8px); }
+        .message-img { max-width: 260px; max-height: 260px; border-radius: 14px; margin-top: 8px; border: 1px solid var(--glass-border); object-fit: cover; }
+
+        /* منطقة الإدخال */
+        .chat-footer { padding: 15px 20px; background: var(--glass-header); backdrop-filter: blur(12px); border-top: 1px solid var(--glass-border); position: relative; }
+        .image-preview-container { position: relative; display: inline-block; margin-bottom: 10px; background: rgba(0, 0, 0, 0.3); padding: 6px; border-radius: 12px; border: 1px solid var(--glass-border); }
+        .image-preview-container img { height: 70px; border-radius: 8px; display: block; }
+        .remove-image-btn { position: absolute; top: -6px; left: -6px; background: #e53935; color: #ffffff; border: none; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; cursor: pointer; }
+        .chat-form { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border); border-radius: 28px; padding: 6px 12px; }
+        .user-input { flex: 1; background: transparent; border: none; outline: none; color: #ffffff; font-size: 1rem; resize: none; max-height: 120px; padding: 8px 5px; }
+        .icon-btn { background: transparent; border: none; color: var(--text-muted); width: 38px; height: 38px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+        .send-btn { background: linear-gradient(135deg, #4caf50, #2e7d32); color: #ffffff; border: none; width: 42px; height: 42px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+        .send-btn svg { width: 18px; height: 18px; transform: rotate(180deg); }
+        .hidden-file-input { display: none; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+        @media (max-width: 768px) {
+            .brand-title { font-size: 2.2rem; }
+            .brand-subtitle { font-size: 1.1rem; }
+            .glass-card { padding: 30px 20px; }
+            .api-key-input { max-width: 100%; font-size: 0.85rem; }
+            .message { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="landing-page" class="landing-page">
+        <div class="overlay"></div>
+        <div class="landing-content">
+            <div class="glass-card">
+                <div class="logo-badge">🌿</div>
+                <h1 class="brand-title">AgroTech AI</h1>
+                <h2 class="brand-subtitle">المهندس مصطفى كامل 🌾</h2>
+                <p class="brand-description">اسأل أي سؤال عن الزراعة أو قم برفع صورة نبات لتحليلها واكتشاف المشاكل والحلول فوراً.</p>
+                
+                <button id="start-btn" class="start-btn">
+                    <span>ابدأ الآن</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+
+                <input type="password" id="api-key-input" class="api-key-input" placeholder="أدخل مفتاح Google AI Studio هنا">
+            </div>
+        </div>
+    </section>
+
+    <section id="chat-page" class="chat-page hidden">
+        <header class="chat-header">
+            <div class="header-right">
+                <button id="back-btn" class="back-btn" title="الرجوع للرئيسية">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <div class="bot-info">
+                    <div class="bot-avatar">🌱</div>
+                    <div class="bot-details">
+                        <h3>المستشار الزراعي الذكي 🌱</h3>
+                        <span class="status-online"><i class="status-dot"></i> متصل</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="chat-messages" class="chat-messages">
+            <div class="message ai-message">
+                <div class="message-content">
+                    أهلاً بك مع <strong>AgroTech AI</strong> برعاية <strong>المهندس مصطفى كامل 🌾</strong>.
+                    ابدأ بطرح أسئلتك الزراعية أو ارفع صورة نبات للحصول على تحليل زراعي دقيق.
+                </div>
+            </div>
+        </main>
+
+        <footer class="chat-footer">
+            <div id="image-preview-container" class="image-preview-container hidden">
+                <img id="image-preview" src="" alt="معاينة الصورة">
+                <button type="button" id="remove-image-btn" class="remove-image-btn">✕</button>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <input type="file" id="image-input" accept="image/*" class="hidden-file-input">
+                
+                <button type="button" id="camera-btn" class="icon-btn" title="رفع صورة نبات">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                </button>
+
+                <textarea id="user-input" class="user-input" placeholder="اكتب سؤالك الزراعي هنا..." rows="1"></textarea>
+
+                <button type="submit" id="send-btn" class="send-btn" title="إرسال">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </form>
+        </footer>
+    </section>
+
+    <script>
+        const SYSTEM_INSTRUCTION = `أنت مساعد ذكاء اصطناعي متخصص حصرياً في المجال الزراعي والنباتات وأمراض النباتات والتربة وطرق الري والتسميد برعاية المهندس مصطفى كامل. 
+مهمتك الفحص والتحليل الزراعي فقط. 
+قواعد صارمة يجب اتباعها:
+1. إذا كان سؤال المستخدم أو الصورة المرفقة غير متعلقة بالزراعة أو النباتات أو البيئة الزراعية إطلاقاً، يجب أن ترد حصرياً وبدقة بالعبارة التالية فقط دون زيادة أو نقصان: "هذا الموقع مخصص للزراعة فقط."
+2. إذا كان السؤال متعلقاً بالزراعة، أجب بالتفصيل وبشكل إرشادي زراعي دقيق واحترافي باللغة العربية الفصحى مع تنظيم الإجابة في نقاط واضحة ومميزة.`;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const landingPage = document.getElementById('landing-page');
+            const chatPage = document.getElementById('chat-page');
+            const startBtn = document.getElementById('start-btn');
+            const backBtn = document.getElementById('back-btn');
+            
+            const chatMessages = document.getElementById('chat-messages');
+            const chatForm = document.getElementById('chat-form');
+            const userInput = document.getElementById('user-input');
+            const cameraBtn = document.getElementById('camera-btn');
+            const imageInput = document.getElementById('image-input');
+            const imagePreviewContainer = document.getElementById('image-preview-container');
+            const imagePreview = document.getElementById('image-preview');
+            const removeImageBtn = document.getElementById('remove-image-btn');
+            const apiKeyInput = document.getElementById('api-key-input');
+
+            let selectedBase64Image = null;
+
+            startBtn.addEventListener('click', () => {
+                landingPage.classList.add('hidden');
+                chatPage.classList.remove('hidden');
+                userInput.focus();
+            });
+
+            backBtn.addEventListener('click', () => {
+                chatPage.classList.add('hidden');
+                landingPage.classList.remove('hidden');
+            });
+
+            userInput.addEventListener('input', () => {
+                userInput.style.height = 'auto';
+                userInput.style.height = Math.min(userInput.scrollHeight, 120) + 'px';
+            });
+
+            cameraBtn.addEventListener('click', () => imageInput.click());
+
+            imageInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (evt) => {
+                        selectedBase64Image = evt.target.result;
+                        imagePreview.src = selectedBase64Image;
+                        imagePreviewContainer.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            removeImageBtn.addEventListener('click', clearImagePreview);
+
+            function clearImagePreview() {
+                selectedBase64Image = null;
+                imageInput.value = '';
+                imagePreview.src = '';
+                imagePreviewContainer.classList.add('hidden');
+            }
+
+            const appendMessage = (sender, text, imageUrl = null) => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message ' + sender + '-message';
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.innerText = text;
+
+                if (imageUrl) {
+                    const imgEl = document.createElement('img');
+                    imgEl.src = imageUrl;
+                    imgEl.className = 'message-img';
+                    contentDiv.appendChild(imgEl);
+                }
+
+                messageDiv.appendChild(contentDiv);
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                return messageDiv;
+            };
+
+            const sendToGeminiAPI = async (messageText, imageBase64, apiKey) => {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+
+                const parts = [];
+                if (messageText) parts.push({ text: messageText });
+                if (imageBase64) {
+                    const base64Data = imageBase64.replace(/^data:image\/\w+;base64,/, '');
+                    parts.push({
+                        inline_data: {
+                            mime_type: 'image/jpeg',
+                            data: base64Data
+                        }
+                    });
+                }
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+                        contents: [{ parts }]
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error?.message || 'حدث خطأ في الاتصال بالخدمة.');
+                }
+
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتم استلام رد.';
+            };
+
+            const handleSubmit = async (e) => {
+                if (e) e.preventDefault();
+
+                const text = userInput.value.trim();
+                const apiKey = apiKeyInput.value.trim();
+                const currentImage = selectedBase64Image;
+
+                if (!apiKey) {
+                    alert('يرجى إدخال مفتاح Google AI Studio في الخانة المخصصة بالصفحة الرئيسية أولاً.');
+                    return;
+                }
+
+                if (!text && !currentImage) return;
+
+                appendMessage('user', text, currentImage);
+
+                userInput.value = '';
+                userInput.style.height = 'auto';
+                clearImagePreview();
+
+                const thinkingIndicator = appendMessage('ai', 'جاري التفكير وتحليل البيانات الزراعية...');
+
+                try {
+                    const reply = await sendToGeminiAPI(text, currentImage, apiKey);
+                    thinkingIndicator.remove();
+                    appendMessage('ai', reply);
+                } catch (error) {
+                    thinkingIndicator.remove();
+                    appendMessage('ai', 'عذراً، حدث خطأ: ' + error.message);
+                }
+            };
+
+            chatForm.addEventListener('submit', handleSubmit);
+
+            userInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSubmit();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
